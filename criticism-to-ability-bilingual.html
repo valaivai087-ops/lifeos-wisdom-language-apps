@@ -589,5 +589,88 @@
             renderDatabase();
         });
     </script>
+
+<!-- LifeOS 臉書圖文：每頁一篇，八段手法 -->
+<style>
+#lfbOpen{position:fixed;right:16px;bottom:16px;z-index:2147483000;font:600 16px/1 system-ui,"Microsoft JhengHei",sans-serif;min-height:48px;padding:0 20px;border:0;border-radius:24px;background:#1f5f4c;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+#lfb{position:fixed;inset:0;z-index:2147483001;display:none;background:rgba(10,20,16,.55)}
+#lfb.on{display:block}
+#lfb .lfb-box{position:absolute;inset:16px;max-width:980px;margin:auto;background:#fffdf8;color:#1d2b26;border-radius:14px;display:flex;flex-direction:column;overflow:hidden;font:17px/1.85 system-ui,"Microsoft JhengHei",sans-serif;text-align:left}
+#lfb .lfb-head{display:flex;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid #e3e6df;flex-wrap:wrap}
+#lfb .lfb-head b{font-size:17px;margin-right:auto}
+#lfb input{flex:1 1 220px;min-height:44px;padding:8px 12px;border:1px solid #cfd8d0;border-radius:8px;font:inherit;font-size:15px;background:#fff;color:#1d2b26}
+#lfb button{font:inherit;font-size:15px;min-height:44px;padding:6px 14px;border-radius:8px;border:1px solid #1f5f4c;background:#fff;color:#1f5f4c;cursor:pointer;line-height:1.3}
+#lfb button.pri{background:#1f5f4c;color:#fff}
+#lfb .lfb-main{display:grid;grid-template-columns:240px 1fr;min-height:0;flex:1}
+#lfb .lfb-list{overflow:auto;border-right:1px solid #e3e6df;padding:8px}
+#lfb .lfb-list button{display:block;width:100%;text-align:left;margin-bottom:6px;border-color:#e3e6df;color:#1d2b26;font-size:14px}
+#lfb .lfb-list button.cur{border-color:#1f5f4c;background:#e8f1ec;font-weight:600}
+#lfb .lfb-list small{display:block;color:#6a7a72;font-size:12px}
+#lfb .lfb-post{overflow:auto;padding:20px 26px 30px}
+#lfb .lfb-eye{color:#1f5f4c;font-size:13px;font-weight:700;letter-spacing:1px}
+#lfb h2{font-size:25px;line-height:1.45;margin:4px 0 2px;color:#17352b}
+#lfb .lfb-meta{color:#6a7a72;font-size:14px;margin-bottom:14px}
+#lfb .lfb-part{margin:0 0 16px}
+#lfb .lfb-part p{margin:0}
+#lfb .lfb-tag{display:inline-block;font-size:12px;color:#1f5f4c;border:1px solid #1f5f4c;border-radius:4px;padding:0 7px;line-height:1.6;margin-bottom:3px}
+#lfb .notag .lfb-tag{display:none}
+#lfb .lfb-tags{color:#1f5f4c;margin-bottom:14px}
+#lfb .lfb-act{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#lfb .lfb-st{color:#1f5f4c;font-size:14px}
+#lfb .lfb-qs{display:grid;gap:10px;margin:4px 0 16px}
+#lfb .lfb-q{background:#f3f7f1;border-left:4px solid #1f5f4c;border-radius:6px;padding:10px 14px}
+#lfb .lfb-q.act{background:#fbf5e8;border-left-color:#a86a12}
+#lfb .lfb-q small{display:block;font-size:12px;font-weight:700;color:#1f5f4c;letter-spacing:1px}
+#lfb .lfb-q.act small{color:#a86a12}
+#lfb .lfb-q b{display:block;font-size:17px;line-height:1.7}
+#lfb .lfb-q i{display:block;font-style:normal;color:#4b5a53;font-size:15px;line-height:1.6;font-family:Georgia,"Times New Roman",serif}
+@media(max-width:720px){#lfb .lfb-box{inset:0;border-radius:0}#lfb .lfb-main{grid-template-columns:1fr;grid-template-rows:auto 1fr}#lfb .lfb-list{display:flex;gap:6px;overflow-x:auto;border-right:0;border-bottom:1px solid #e3e6df}#lfb .lfb-list button{flex:0 0 auto;width:auto;margin:0}#lfb .lfb-post{padding:16px}}
+</style>
+<button id="lfbOpen" type="button" aria-haspopup="dialog">臉書圖文</button>
+<div id="lfb" role="dialog" aria-modal="true" aria-label="每頁臉書圖文">
+<div class="lfb-box">
+<div class="lfb-head"><b>每頁臉書圖文｜批評變成能力</b><input type="search" id="lfbQ" placeholder="搜尋圖文…" aria-label="搜尋圖文"><button type="button" id="lfbClose">關閉</button></div>
+<div class="lfb-main"><nav class="lfb-list" id="lfbList" aria-label="頁面"></nav><article class="lfb-post" id="lfbPost"></article></div>
+</div></div>
+<script>
+(function(){
+var TAG=['情境衝突','反問句','哲學命題','對比句','排比句','認知翻轉','層層遞進','詩性收束'];
+var P=[{"page": "核心理念｜資訊本體論", "t": "你經歷了那麼多事，為什麼還是沒有長出智慧？", "tags": "#資訊本體論 #經驗不等於智慧 #批評變成能力 #LifeOS", "s": ["四十歲的他，常說自己「吃過的苦比別人吃過的鹽還多」。他換過七份工作，經歷過兩次創業失敗，一段婚姻，無數次被老闆罵、被客戶退件。可是在同學會上，他聽見自己又在講同一個故事：老闆不識貨、合夥人背叛、市場太差。講完之後，一位老同學輕輕問他：「那你從這些事裡，學到了什麼？」他張開嘴，卻什麼也說不出來。", "如果經歷越多就越有智慧，為什麼有些人走過風雨，只留下一身傷？如果讀越多書就越聰明，為什麼有些人書架滿了，人生還是原地打轉？我們累積的到底是什麼？是能力，還是一堆沒有整理過、越堆越重的記憶？", "資料本身不是智慧。資料很多，如果沒有結構，只會變成雜訊；書讀很多，如果沒有目標，知識只會變成堆積；事情經歷很多，如果沒有回頭整理，經驗只會變成創傷；苦吃很多，如果沒有提煉，痛苦不會自動變成智慧。智慧從來不是被給予的，它是被加工出來的。經驗是原料，反思是火候，沒有火候，再好的原料也只是一堆生冷的食材。", "堆積的人問：「我經歷過多少？」生成的人問：「我從中提煉出什麼？」一個收集故事，一個提取原則；一個把失敗當成傷疤，一個把失敗當成資料；一個說「我早就知道了」，一個說「下次我會更早發現」；一個越活越沉，一個越活越輕。", "資料要進入結構，才會變成資訊；資訊要放進更大的脈絡，才會形成意義；意義要經過現實的壓力測試，才會變成能力；能力要能在不同的情境裡用出來，才會接近智慧。每一層都需要一次主動的整理，少了任何一步，經驗就停在原地。", "我們以為成長是時間自然給的禮物，只要熬過去就會變強。其實時間只會給你經歷，不會替你整理經歷。真正的翻轉是：智慧不在你遇到了什麼，而在你對遇到的事做了什麼。同一場雨，有人只記得被淋濕，有人學會了看天空、帶雨傘，還順便修好了漏水的屋頂。", "今晚，挑一件最近讓你不舒服的事，寫下三行：發生了什麼事實？我從中得到什麼資訊？下次我會怎麼做？第一次寫，你可能只寫得出抱怨；寫到第十次，你開始看見重複的模式；寫到一百次，你會擁有一本只屬於自己的原則手冊；寫到某一天，你遇到新的困難時，不再慌張，因為你知道，它只是又一份等著被整理的資料。", "礦石埋在山裡一萬年，也不會自己變成黃金；它需要被挖出來、被敲碎、被冶煉。你走過的每一段路，都是礦。願你不再只是背著它們前進；願你有一天能把那些沉甸甸的過去，煉成一盞照亮下一段路的燈。"], "q": [["經驗是原料，反思是火候，智慧是被親手煉出來的。", "Experience is the raw material, reflection is the fire, and wisdom is what you forge by hand."], ["今晚寫三行：發生了什麼？我得到什麼？下次怎麼做？", "Write three lines tonight: what happened, what I learned, what I'll do next."]]}, {"page": "16步能力生成器", "t": "被批評的那一刻，你有兩條路：保護面子，或者長出能力", "tags": "#被批評 #停止防衛 #能力生成 #LifeOS", "s": ["主管把你的企劃退回來，紅筆畫滿了整頁，最後寫著：「邏輯不清，重做。」你的臉一陣熱，腦中立刻開始反駁：時間這麼趕、資料給這麼晚、他自己也沒說清楚。你把檔案關掉，在心裡罵了一整個下午。第二天，你交出一份只改了字句的版本。一週後，同樣的評語又回來了。", "如果批評只是別人對你的否定，為什麼最快進步的人，往往是最常被批評的人？如果反駁能保護你，為什麼同樣的錯誤總是一再回來找你？在被批評的那一刻，你真正在保護的，是你的作品，還是那個害怕自己不夠好的你？", "批評是一份還沒被拆開的資料。它可能包著情緒、偏見和不中聽的語氣，但裡面常常藏著一個你自己看不見的誤差。能力不是在被讚美時長出來的，而是在被指出缺口、願意停下來看清楚、再一步一步修正的過程中，被生成出來的。一個人的成長速度，常常取決於他聽見刺耳的話之後，多久能從防衛走到好奇。", "防衛的人問：「他憑什麼這樣說我？」成長的人問：「他看見了什麼我沒看見的？」一個把批評等於否定自己，一個把身分和方法分開；一個只記得語氣，一個擷取事實；一個找對方的錯，一個找自己模型的缺口；一個治標，一個找根因。", "先停止防衛，願意聽完；再分離身分，他批評的是方法，不是你這個人；接著提取資料，過濾情緒，找出誤差；然後找能力缺口，找根因，更新信念，重新排序重要的事；再設計新行動、做壓力測試、建立回饋；最後壓縮經驗、遷移到別處、教給別人，讓下一次，你能更早發現問題。", "我們以為被批評是能力不足的證明，其實被批評是能力生成的入口。真正可怕的不是被指出錯誤，而是從此再也沒有人願意指出你的錯。翻轉就在這裡：當你把每一句刺耳的話都當成一份免費的診斷報告，你會發現，那些讓你最難受的人，可能是你最好的老師。面子是一時的，能力是一輩子的。", "下次被批評時，先在心裡默念第一步：「先聽完。」只要做到這一步，你就贏了一半。接著問自己一句：「這裡面有哪一句是事實？」第一次，你只能找到一句；第五次，你找到了模式；第十次，你開始主動請別人挑毛病；一年後，你走過了十六步很多遍，它們不再是步驟，而是你的反應方式。", "蚌殼裡的珍珠，是從一粒刺痛它的沙開始的。它沒有把沙吐掉，而是一層一層把它包起來，直到痛變成光。願你在下一次被刺痛時，不急著把它推開；願你給自己一點時間，把那粒沙，慢慢養成一顆屬於你的珍珠。"], "q": [["蚌殼把刺痛的沙，一層一層包成了珍珠。", "An oyster wraps the grain that hurts it, layer by layer, into a pearl."], ["被批評時，先默念第一步：「先聽完。」", "When criticized, start with step one: \"Listen to the end.\""]]}, {"page": "10大核心模組", "t": "老師說你字醜，其實他想告訴你的是另一件事", "tags": "#批評解碼 #錯誤分類 #每天更新 #LifeOS", "s": ["國二的小安，聯絡簿上寫著：「字太潦草，態度不認真。」媽媽看了很生氣，罰他把作業重抄三遍。小安一邊抄一邊哭，越抄越醜，最後把鉛筆折斷。那天晚上，他在日記裡寫：「我就是一個不認真的人。」一句評語，一個晚上，就這樣變成了一個孩子對自己的定義。", "如果批評的目的是幫助人變好，為什麼那麼多批評，最後只讓人變得更沒自信？如果大人說的話是對的，為什麼聽的人卻只學會了討厭自己？我們聽到的，究竟是批評裡真正的資訊，還是批評外面那層刺人的包裝？", "每一句批評，都可以被解碼。「字太醜」，真正的資訊可能是表達效率不足；「作文沒重點」，可能是結構能力不足；「一直粗心」，可能是檢查流程不足；「背不起來」，可能是記憶策略不足。差距不是智商，而是更新的流程。批評不是人格評價，而是一張模型診斷書。話說得粗糙，不代表裡面沒有珍貴的資訊；就像礦石外面沾著泥，不代表裡面沒有金子。", "舊的大腦系統是這樣跑的：批評、情緒、防衛、找藉口、停止更新、能力停滯。新的大腦系統是這樣跑的：批評、收集資料、分析資料、更新模型、建立能力、再次驗證。一個在保護過去的自己，一個在建造未來的自己；一個讓批評變成傷，一個讓批評變成路。", "批評不是攻擊，是資料；不是人格的判決，是方法的診斷；不是能力的終點，是能力的起點；不是老師在討厭你，是老師在送你一份看見盲點的禮物；不是你不夠好，而是你還有一個地方，正等著被你練起來。", "我們以為要讓孩子不被批評傷害，就得少批評；其實更重要的是，教會他怎麼拆開批評。當一個孩子學會問「這句話裡，真正要我改的是哪一個能力」，他就不再需要大人永遠溫柔，因為他自己有了一副解碼器。最好的保護不是把風擋住，而是教他學會駕風。一個會解碼批評的人，就再也不會被一句話定義。", "今晚睡前，問自己六個問題：今天我被指出了什麼？其中哪一句是事實？背後是哪一個能力缺口？根因是什麼？明天我要怎麼試？我要怎麼知道自己進步了？第一天，你只答得出兩題；第一週，你答得完；第一個月，你開始期待被指點；一年後，你成了那個最會把錯誤變成能力的人。", "同一陣風，吹熄了蠟燭，卻讓營火燒得更旺。批評也是這樣，它會熄滅一個不相信自己的人，也會點燃一個懂得轉化的人。願每一個被一句話刺傷過的孩子，都能長出自己的解碼器；願你從今天起，把每一陣風，都變成讓自己更亮的火。"], "q": [["批評不是人格的判決，而是一張能力的診斷書。", "Criticism isn't a verdict on who you are; it's a diagnosis of a skill."], ["睡前問自己：這句話背後，是哪一個能力缺口？", "Before bed, ask: which missing skill is behind those words?"]]}, {"page": "批評變能力資料庫（360個案例）", "t": "「你一直拖延」「你沒有耐心」，360句話背後，都藏著一份能力地圖", "tags": "#批評翻譯 #能力缺口 #教養 #LifeOS", "s": ["「你一直拖延。」「你講話沒有重點。」「你很固執。」「你都不聽別人說。」這些話，你是不是很熟悉？也許是小時候爸媽說的，也許是老師寫在聯絡簿上的，也許是昨天主管在會議上說的，也許，是你今天早上剛對孩子說的。它們在我們的耳朵裡轉了一輩子，我們卻很少停下來，好好問一句：那到底是什麼意思？", "如果一個人被說了十年「你很懶」，為什麼他還是沒有變勤快？如果一個孩子天天被說「你很粗心」，為什麼他只學會了害怕考試？如果批評只能貼上標籤，卻不告訴人該練什麼，那這樣的批評，到底是在幫助，還是在判刑？", "每一句批評，都可以翻譯成一個能力缺口。「你一直拖延」，可能是任務拆解或啟動能力不足；「講話沒重點」，可能是結構表達不足；「容易放棄」，可能是挫折復原的策略不夠；「不會用 AI」或「直接相信 AI」，可能是提問與驗證能力還沒練起來。標籤讓人停在原地，能力讓人有路可走。", "標籤說：「你就是這種人。」能力說：「你還沒練到這一步。」一個描述人格，一個指出方法；一個讓人羞愧，一個讓人有方向；一個說「你很固執」，一個說「你可以練習在堅持之前，先聽完一個不同意見」；一個關上門，一個打開一張地圖。", "說「你太慢」，不如說「我們一起找找哪個步驟最花時間」；說「你沒有創意」，不如說「我們試試先想出十個點子，再挑一個」；說「你不敢發問」，不如說「你可以先準備一個問題，下課來問我」；說「你一直重複犯錯」，不如說「我們來找找，它每次是在哪一個環節出現的」。", "我們以為批評越重，對方越會改，其實批評越模糊，對方越不知道怎麼改。最深的翻轉是：當你把一句批評翻譯成一個可以練的能力，你不只是換了一種說話方式，你是把一個人從「我不夠好」的判決裡放出來，交給他一張「我還能更好」的地圖。", "這週試著做一個小練習：把你最常聽到、或最常說出口的一句批評寫下來，再在旁邊寫下它背後的能力缺口，以及一個可以練習的小動作。第一句，你會寫得很卡；寫到第十句，你開始自動翻譯；寫到三十句，你和孩子、同事、伴侶說話的方式悄悄變了；寫到有一天，你被批評時，第一個反應不再是受傷，而是好奇。", "同一張紙，可以寫下一個判決，也可以畫出一張地圖。判決讓人低頭，地圖讓人抬頭看路。願你從今天起，把耳朵裡那些刺人的句子，一句一句翻譯成方向；願你說出口的每一句提醒，都能讓聽的人，比昨天更相信自己一點。"], "q": [["同一張紙，可以寫下一個判決，也可以畫出一張地圖。", "The same paper can hold a verdict or a map."], ["把一句刺人的話，翻譯成一個可以練習的小動作。", "Translate one sharp remark into one small action you can practice."]]}];
+var cur=0,hide=false;
+function g(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var QL=[['心靈雞湯｜Soul Soup',''],['激勵｜Motivation','act']];
+function qtext(p){return p.q?'\n\n'+p.q.map(function(x,k){return '【'+QL[k][0]+'】\n'+x[0]+'\n'+x[1]}).join('\n\n'):''}
+function qhtml(p){return p.q?'<div class="lfb-qs">'+p.q.map(function(x,k){return '<div class="lfb-q '+QL[k][1]+'"><small>'+QL[k][0]+'</small><b>'+esc(x[0])+'</b><i lang="en">'+esc(x[1])+'</i></div>'}).join('')+'</div>':''}
+function text(p){return '【'+p.t+'】\n\n'+p.s.join('\n\n')+qtext(p)+'\n\n'+p.tags}
+function list(){
+  var q=g('lfbQ').value.trim().toLowerCase();
+  g('lfbList').innerHTML=P.map(function(p,i){
+    if(q&&(p.page+' '+text(p)).toLowerCase().indexOf(q)<0)return '';
+    return '<button type="button" data-i="'+i+'" class="'+(i===cur?'cur':'')+'"><small>第 '+(i+1)+' 頁｜'+esc(p.page)+'</small>'+esc(p.t)+'</button>';
+  }).join('')||'<p style="padding:8px;font-size:14px">沒有符合的圖文</p>';
+}
+function show(i){
+  cur=i;var p=P[i];
+  g('lfbPost').innerHTML='<div class="lfb-eye">第 '+(i+1)+' / '+P.length+' 頁｜'+esc(p.page)+'</div><h2>'+esc(p.t)+'</h2><div class="lfb-meta">約 '+p.s.join('').replace(/\s/g,'').length+' 字 · 八種手法 · 文中情境為示例</div><div id="lfbBody" class="'+(hide?'notag':'')+'">'+p.s.map(function(x,k){return '<div class="lfb-part"><span class="lfb-tag">'+TAG[k]+'</span><p>'+esc(x)+'</p></div>'}).join('')+'</div>'+qhtml(p)+'<div class="lfb-tags">'+esc(p.tags)+'</div><div class="lfb-act"><button type="button" class="pri" id="lfbCopy">複製貼文</button><button type="button" id="lfbHide">'+(hide?'顯示':'隱藏')+'手法標籤</button><span class="lfb-st" id="lfbSt" role="status"></span></div>';
+  g('lfbPost').scrollTop=0;list();
+}
+function copy(){
+  var t=text(P[cur]),st=g('lfbSt');
+  function fall(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();st.textContent=ok?'已複製，可直接貼到臉書。':'無法自動複製，請手動選取內文。'}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){st.textContent='已複製，可直接貼到臉書。'},fall)}else fall();
+}
+g('lfbOpen').onclick=function(){g('lfb').classList.add('on');show(cur);g('lfbQ').focus()};
+g('lfbClose').onclick=function(){g('lfb').classList.remove('on');g('lfbOpen').focus()};
+g('lfb').addEventListener('click',function(e){
+  if(e.target===g('lfb'))g('lfbClose').onclick();
+  var b=e.target.closest&&e.target.closest('[data-i]');if(b)show(+b.getAttribute('data-i'));
+  if(e.target.id==='lfbCopy')copy();
+  if(e.target.id==='lfbHide'){hide=!hide;show(cur)}
+});
+g('lfbQ').addEventListener('input',list);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&g('lfb').classList.contains('on'))g('lfbClose').onclick()});
+})();
+</script>
 </body>
 </html>
